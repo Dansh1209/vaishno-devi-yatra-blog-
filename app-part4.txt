@@ -87,7 +87,8 @@ function renderPosts(){
    var p=x[0];return (p[1]+" "+p[2]+" "+p[3]+" "+p[4].join(" ")).toLowerCase().indexOf(q)>-1;
  });
  el("posts").innerHTML=list.map(function(x){var p=x[0];
-  return '<article class="post"><img loading="lazy" decoding="async" src="'+p[0]+'" alt="'+esc(p[2])+'" loading="lazy"><div class="body"><p class="meta">'+esc(p[1])+" · "+fmtDate(x[1])+"</p><h3>"+esc(p[2])+'</h3><p class="ex">'+esc(p[3])+'</p><button type="button" class="btn" data-post="'+x[1]+'">'+esc(t.readMore)+" →</button></div></article>"}).join("");
+  var SL=["vaishno-devi-winter-yatra-guide","first-time-vaishno-devi-darshan-guide","vaishno-devi-helicopter-booking-guide","best-time-budget-stay-katra-trip","vaishno-devi-yatra-parents-children-guide"];
+  return '<article class="post"><a href="/blog/'+SL[x[1]]+'/"><img loading="lazy" decoding="async" width="1200" height="630" src="/images/'+SL[x[1]]+'.jpg" alt="'+esc(p[2])+'" loading="lazy"><div class="body"><p class="meta">'+esc(p[1])+" · "+fmtDate(x[1])+"</p><h3>"+esc(p[2])+'</h3><p class="ex">'+esc(p[3])+'</p><a class="btn" href="/blog/'+SL[x[1]]+'/">'+esc(t.readMore)+" →</button></div></article>"}).join("");
  el("noPosts").hidden=list.length>0;
  Array.prototype.forEach.call(el("posts").querySelectorAll("button[data-post]"),function(b){
   b.onclick=function(){openPost(parseInt(b.getAttribute("data-post"),10))}});
