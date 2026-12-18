@@ -93,14 +93,14 @@ footText:"মা বৈষ্ণো দেবীর যাত্রীদের 
 footFollow:"প্রতিদিনের দর্শন:",footHelp:"শ্রাইন বোর্ড হেল্পলাইন:"}
 };
 
-var LANGS=[["en","English"],["hi","हिन्दी"],["pa","ਪੰਜਾਬੀ"],["gu","ગુજરાતી"],["bn","বাংলা"]];
+var LANGS=[["en","EN"],["hi","हिंदी"],["pa","ਪੰਜਾਬੀ"],["gu","ગુજરાતી"],["bn","বাংলা"]];
 var cur="en";
 function el(id){return document.getElementById(id)}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function render(){
  var t=T[cur];
  document.documentElement.lang=cur;
- el("nav").innerHTML=[["#route",0],["#facilities",1],["#blog",2],["#plan",3],["#faq",4],["#grow",5]].map(function(n){return '<a href="'+n[0]+'">'+esc(t.nav[n[1]])+"</a>"}).join("");
+ el("nav").innerHTML=[["#route",0],["#facilities",1],["#blog",2],["#plan",3],["#faq",4]].map(function(n){return '<a href="'+n[0]+'">'+esc(t.nav[n[1]])+"</a>"}).join("");
  el("langs").innerHTML=LANGS.map(function(l){return '<button type="button" data-lang="'+l[0]+'" aria-pressed="'+(l[0]===cur)+'">'+l[1]+"</button>"}).join("");
  Array.prototype.forEach.call(el("langs").querySelectorAll("button"),function(b){b.onclick=function(){cur=b.getAttribute("data-lang");render()}});
  el("h1").textContent=t.h1;el("lead").textContent=t.lead;
@@ -120,12 +120,6 @@ function render(){
  el("besttime").innerHTML=t.besttime.map(function(c){return "<li>"+esc(c)+"</li>"}).join("");
  el("faqH").textContent=t.faqH;
  el("faqList").innerHTML=t.faq.map(function(f){return "<details><summary>"+esc(f[0])+"</summary><p>"+esc(f[1])+"</p></details>"}).join("");
- el("growH").textContent=t.growH;el("growSub").textContent=t.growSub;el("seoH").textContent=t.seoH;
- el("seoSteps").innerHTML=t.seo.map(function(s){return "<li><b>"+esc(s[0])+"</b><span>"+esc(s[1])+"</span></li>"}).join("");
- el("kwH").textContent=t.kwH;el("kwSub").textContent=t.kwSub;el("copyKw").textContent=t.copyKw;el("copyMsg").textContent="";
- el("kwChips").innerHTML=KEYWORDS.map(function(k){return "<span>"+esc(k)+"</span>"}).join("");
- el("freeH").textContent=t.freeH;
- el("freeList").innerHTML=t.free.map(function(c){return "<li>"+esc(c)+"</li>"}).join("");
  el("footText").textContent=t.footText;el("footFollow").textContent=t.footFollow;el("footHelp").textContent=t.footHelp;
 }
 function renderPosts(){
@@ -150,12 +144,6 @@ function openPost(i){
 el("search").addEventListener("input",renderPosts);
 el("readerClose").onclick=function(){el("reader").close()};
 el("reader").addEventListener("click",function(e){if(e.target===el("reader"))el("reader").close()});
-el("copyKw").onclick=function(){
- var text="["+KEYWORDS.join(", ")+"]";
- function done(){el("copyMsg").textContent=T[cur].copied}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else fallback();
- function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}
-};
 var POST_DATES=["2026-12-17","2026-12-16","2026-12-15","2026-12-14"];
 var VERIFIED={
 en:'Facts verified 17 Dec 2026 against the official <a href="https://www.maavaishnodevi.org/" target="_blank" rel="noopener">Shri Mata Vaishno Devi Shrine Board</a>. One new post is added daily.',
