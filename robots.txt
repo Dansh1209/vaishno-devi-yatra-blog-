@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vaishno-devi-yatra-blog.vercel.app/sitemap.xml

